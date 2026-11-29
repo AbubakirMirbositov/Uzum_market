@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +11,7 @@ class AddProductDialog {
     final rating = TextEditingController();
     final comments = TextEditingController();
     final price = TextEditingController();
+    final oldPrice = TextEditingController();
 
     final provider = context.read<HomeProvider>();
 
@@ -33,6 +33,7 @@ class AddProductDialog {
                 BuildField(image, 'Image URL'),
                 BuildField(rating, 'Rating'),
                 BuildField(comments, 'Comments'),
+                BuildField(oldPrice, 'Old price'),
                 BuildField(price, 'Price'),
               ],
             ),
@@ -46,23 +47,39 @@ class AddProductDialog {
             ),
             ElevatedButton(
               onPressed: () async {
-                if (name.text.isEmpty ||
-                    image.text.isEmpty ||
-                    rating.text.isEmpty ||
-                    price.text.isEmpty) {
+                final imageUrl = image.text.trim();
+
+                if (name.text.trim().isEmpty ||
+                    imageUrl.isEmpty ||
+                    !imageUrl.startsWith('https://') ||
+                    rating.text.trim().isEmpty ||
+                    comments.text.trim().isEmpty ||
+                    oldPrice.text.trim().isEmpty ||
+                    price.text.trim().isEmpty) {
                   return;
                 }
 
-                await provider.addProduct(
-                  name.text,
-                  image.text,
-                  rating.text,
-                  comments.text,
-                  price.text,
-                );
+                try {
+                  await provider.addProduct(
+                    name.text.trim(),
+                    imageUrl,
+                    rating.text.trim(),
+                    comments.text.trim(),
+                    oldPrice.text.trim(),
+                    price.text.trim(),
+                  );
 
-                if (dialogContext.mounted) {
-                  Navigator.pop(dialogContext);
+                  if (dialogContext.mounted) {
+                    Navigator.pop(dialogContext);
+                  }
+                } catch (e) {
+                  if (dialogContext.mounted) {
+                    ScaffoldMessenger.of(dialogContext).showSnackBar(
+                      SnackBar(
+                        content: Text('Error: $e'),
+                      ),
+                    );
+                  }
                 }
               },
               child: const Text('Save'),

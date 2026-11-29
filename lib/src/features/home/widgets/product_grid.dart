@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -22,7 +21,7 @@ class ProductGrid extends StatelessWidget {
         if (provider.status == HomeStatus.error) {
           return Center(
             child: ElevatedButton(
-              onPressed: provider.getLaptops,
+              onPressed: provider.getProducts,
               child: const Text('Try again'),
             ),
           );
@@ -42,8 +41,7 @@ class ProductGrid extends StatelessWidget {
 
         return GridView.builder(
           itemCount: provider.data.length,
-          gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4,
             crossAxisSpacing: 15,
             mainAxisSpacing: 15,

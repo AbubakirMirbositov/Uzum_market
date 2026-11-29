@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:uzum_market/src/features/home/repository/repository.dart';
 
@@ -8,13 +7,14 @@ class HomeProvider extends ChangeNotifier {
   HomeStatus status = HomeStatus.loading;
   List data = [];
 
-  Future<void> getLaptops() async {
+  Future<void> getProducts() async {
     try {
-      data = await HomeRepository.getLaptops();
+      data = await HomeRepository.getProducts();
       status = HomeStatus.success;
     } catch (e) {
       status = HomeStatus.error;
     }
+
     notifyListeners();
   }
 
@@ -23,28 +23,23 @@ class HomeProvider extends ChangeNotifier {
     String image,
     String rating,
     String comments,
+    String oldPrice,
     String price,
   ) async {
-    try {
-      await HomeRepository.addLaptop({
-        "name": name,
-        "image": image,
-        "rating": rating,
-        "comments": comments,
-        "price": price,
-      });
-      await getLaptops();
-    } catch (e) {
-      rethrow;
-    }
+    await HomeRepository.addProduct({
+      "name": name,
+      "image": image.trim(),
+      "rating": rating,
+      "comments": comments,
+      "oldPrice": oldPrice,
+      "price": price,
+    });
+
+    await getProducts();
   }
 
   Future<void> deleteProduct(String id) async {
-    try {
-      await HomeRepository.deleteProduct(id);
-      await getLaptops();
-    } catch (e) {
-      rethrow;
-    }
+    await HomeRepository.deleteProduct(id);
+    await getProducts();
   }
 }

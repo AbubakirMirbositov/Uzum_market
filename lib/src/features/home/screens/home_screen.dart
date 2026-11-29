@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => HomeProvider()..getLaptops(),
+      create: (_) => HomeProvider()..getProducts(),
       child: const HomeContent(),
     );
   }
