@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +13,7 @@ class AddProductDialog {
     final comments = TextEditingController();
     final price = TextEditingController();
     final oldPrice = TextEditingController();
+    final originOrFake = TextEditingController();
 
     final provider = context.read<HomeProvider>();
 
@@ -35,6 +37,7 @@ class AddProductDialog {
                 BuildField(comments, 'Comments'),
                 BuildField(oldPrice, 'Old price'),
                 BuildField(price, 'Price'),
+                BuildField(originOrFake, 'Original or Fake'),
               ],
             ),
           ),
@@ -51,11 +54,11 @@ class AddProductDialog {
 
                 if (name.text.trim().isEmpty ||
                     imageUrl.isEmpty ||
-                    !imageUrl.startsWith('https://') ||
                     rating.text.trim().isEmpty ||
                     comments.text.trim().isEmpty ||
                     oldPrice.text.trim().isEmpty ||
-                    price.text.trim().isEmpty) {
+                    price.text.trim().isEmpty ||
+                    originOrFake.text.trim().isEmpty) {
                   return;
                 }
 
@@ -67,6 +70,7 @@ class AddProductDialog {
                     comments.text.trim(),
                     oldPrice.text.trim(),
                     price.text.trim(),
+                    originOrFake.text.trim(),
                   );
 
                   if (dialogContext.mounted) {

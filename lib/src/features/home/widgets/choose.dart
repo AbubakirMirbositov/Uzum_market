@@ -11,7 +11,7 @@ class Choose extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          SvgPicture.asset('assets/svg/redcircle.svg'),
+          SvgPicture.asset('assets/icons/redcircle.svg'),
           TextButton(
             onPressed: () {
               Navigator.pushNamed(context, AppPages.muddatliTolov);

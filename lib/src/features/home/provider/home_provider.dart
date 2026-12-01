@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:uzum_market/src/features/home/repository/repository.dart';
 
@@ -25,14 +26,16 @@ class HomeProvider extends ChangeNotifier {
     String comments,
     String oldPrice,
     String price,
+    String originOrFake,
   ) async {
     await HomeRepository.addProduct({
       "name": name,
-      "image": image.trim(),
+      "image": image,
       "rating": rating,
       "comments": comments,
       "oldPrice": oldPrice,
       "price": price,
+      "origin_or_fake": originOrFake,
     });
 
     await getProducts();

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -41,12 +42,13 @@ class ProductGrid extends StatelessWidget {
 
         return GridView.builder(
           itemCount: provider.data.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
-            crossAxisSpacing: 15,
-            mainAxisSpacing: 15,
-            childAspectRatio: 0.8,
-          ),
+          padding: const EdgeInsets.only(bottom: 15),
+gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+  crossAxisCount: 4,
+  crossAxisSpacing: 10,
+  mainAxisSpacing: 10,
+  childAspectRatio: 0.70,
+),
           itemBuilder: (context, index) {
             final product = provider.data[index];
 

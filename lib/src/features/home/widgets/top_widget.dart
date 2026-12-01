@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:uzum_market/src/core/consts/colors/app_colors.dart';
+import 'package:uzum_market/src/features/favourities/screens/favourities_screen.dart';
 import 'package:uzum_market/src/features/home/widgets/catalog.dart';
 import 'package:uzum_market/src/features/home/widgets/search.dart';
 
@@ -45,10 +46,20 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 20),
-        SvgPicture.asset(
-          'assets/icons/favourity.svg',
-          width: 22,
-          height: 22,
+        InkWell(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const FavoritesScreen(),
+              ),
+            );
+          },
+          child: SvgPicture.asset(
+            'assets/icons/favourity.svg',
+            width: 22,
+            height: 22,
+          ),
         ),
         const SizedBox(width: 20),
         SvgPicture.asset(
