@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -69,10 +68,6 @@ class FavoriteProductCard extends StatelessWidget {
                   top: 0,
                   child: IconButton(
                     padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(
-                      minWidth: 32,
-                      minHeight: 32,
-                    ),
                     onPressed: () {
                       provider.removeFavorite(product);
                     },
