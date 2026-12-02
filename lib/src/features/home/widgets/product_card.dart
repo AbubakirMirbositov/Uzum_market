@@ -41,7 +41,6 @@ class _ProductCardState extends State<ProductCard> {
 
     return FlipCard(
       direction: FlipDirection.HORIZONTAL,
-      speed: 500,
       front: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
